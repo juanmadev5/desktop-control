@@ -1,0 +1,125 @@
+# Desktop Control
+
+Control a Windows or Linux computer from an Android phone over the local network.
+
+**On the phone** the app shows only the controls and the settings of the paired computer:
+
+- **Mouse**: touchpad, the three buttons and a wheel strip, with adjustable sensitivity and acceleration.
+- **Keyboard**: text, common keys and combinations with Ctrl, Alt, Shift and Super.
+- **Browser**: open a page or search, move through pages and tabs, zoom and full screen.
+- **Media**: play, pause and skip in any player, controls of their own for YouTube and Netflix, and the volume.
+
+**On the computer** it shows only the server: its status and address, the phones with access and the certificate fingerprint. Closing or minimizing the window leaves the server running in the system tray, whose menu opens the window, stops or starts the server, or quits.
+
+## Screenshots
+
+### Phone
+
+| Mouse | Keyboard | Browser | Media |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/phone-mouse.png" width="200" alt="Touchpad, wheel strip and mouse buttons"> | <img src="docs/screenshots/phone-keyboard.png" width="200" alt="Text field, modifiers and common keys"> | <img src="docs/screenshots/phone-browser.png" width="200" alt="Address field, navigation, tabs and zoom"> | <img src="docs/screenshots/phone-media.png" width="200" alt="YouTube controls and volume"> |
+
+### Computer
+
+| Server | Pairing a phone |
+| :---: | :---: |
+| <img src="docs/screenshots/computer-server.png" width="320" alt="Server status, paired phones and certificate fingerprint"> | <img src="docs/screenshots/computer-pairing.png" width="320" alt="QR code to pair a phone"> |
+
+## Stack
+
+- **App**: Flutter 3.50 (Dart 3.14), one codebase for the computer and the phone
+- **State, navigation, injection**: flutter_bloc, go_router, GetIt
+- **Native access**: `dart:ffi` (X11/XTEST and GIO on Linux, `SendInput`, Core Audio and the shell on Windows), `pactl` on Linux, and the system tray in the C++ code of each runner
+- **Connection**: WebSocket over TLS with a pinned self-signed certificate
+
+## Prerequisites
+
+- Flutter 3.50.4 or newer
+- **Android**: Android SDK, phone with Android 7 or newer
+- **Linux**: `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev pulseaudio-utils`, plus a running keyring (GNOME Keyring or KWallet) and an X11 session to use the keyboard, the media keys and the mouse
+- **Windows**: Visual Studio with *Desktop development with C++* and the *C++ ATL* component
+
+## Getting started
+
+1. Install the packages:
+   ```bash
+   flutter pub get
+   ```
+2. Start the app on the computer:
+   ```bash
+   flutter run -d linux     # or: flutter run -d windows
+   ```
+3. Install it on the phone:
+   ```bash
+   flutter run -d <phone-id>
+   ```
+4. On the computer choose **Pair a phone**, and scan the code with the phone. Both must be on the same network.
+
+If the phone cannot reach the computer, allow TCP port 47800 for the local network in the computer's firewall, for example:
+
+```bash
+sudo ufw allow from 192.168.0.0/16 to any port 47800 proto tcp
+```
+
+## Installing it
+
+Release builds do not depend on the development tools:
+
+1. On the computer, copy the whole bundle to a permanent folder and run `desktop_control` from there. It does not work without the files next to it.
+   ```bash
+   flutter build linux --release      # build/linux/x64/release/bundle/
+   flutter build windows --release    # build/windows/x64/runner/Release/ (on Windows)
+   ```
+2. On the phone, with USB debugging enabled:
+   ```bash
+   flutter build apk --release
+   adb install -r build/app/outputs/flutter-apk/app-release.apk
+   ```
+
+Installing a new version keeps the pairing, as long as the Android package is signed with the same key.
+
+## Configuration
+
+There are no environment variables. The computer's certificate and the pairing tokens live in the system's secure storage. Android release builds are signed with the debug key, which is only fit for personal use: publishing the app needs a key of its own, and changing it means uninstalling the app and pairing again.
+
+## Available commands
+
+```bash
+flutter analyze              # Static analysis
+flutter test                 # Unit, widget and loopback integration tests
+flutter gen-l10n             # Regenerate translations after editing the ARB files
+flutter build apk            # Android package
+flutter build linux          # Linux bundle
+flutter build windows        # Windows bundle (on Windows)
+```
+
+## Security
+
+- Nothing is accepted before pairing. The code is random, works once and expires in two minutes.
+- The phone only talks to the computer whose certificate it saw in the QR code.
+- Each phone has its own token, and removing it from the list closes its connection at once.
+- The computer accepts a closed list of actions. The only program it starts is the default browser, always with a web page and never with a file. Even so, a paired phone can do whatever someone at the keyboard could, so pair only phones you trust.
+
+## Known limitations
+
+- The Windows version has not been compiled or tested yet.
+- On Wayland only the volume and opening pages work: the keyboard, the media keys, the mouse and the other browser controls do not.
+- Going to a page starts the default browser of the computer when none is open; searches then use Google instead of the search engine of the browser. The other browser controls need one already open: Chrome, Chromium, Edge, Brave, Opera, Vivaldi, Firefox, LibreWolf or Waterfox. With several, the one used last receives them.
+- On Windows, windows running as administrator ignore the keyboard and the mouse. Windows also reserves Ctrl+Alt+Del for the physical keyboard.
+- The YouTube and Netflix controls need the video in the visible tab of a browser window, and do nothing while the cursor is in a text box of the page.
+- On a desktop without a system tray, closing the window stops the server.
+- When the server restarts, the phone does not reconnect by itself: choose **Retry** or open the app again.
+
+## Project structure
+
+```text
+lib/
+├── ui/        # Screens and Cubits: host (computer), remote_* (phone)
+├── domain/    # Models and the use case that authorizes every request
+├── data/      # Repositories, native and network services, wire formats, shortcuts
+├── di/        # Dependency registration
+├── routing/   # Routes
+└── l10n/      # English and Spanish texts
+test/          # Unit, widget and integration tests
+linux/runner/, windows/runner/  # Window, system tray and icons of the computer app
+```

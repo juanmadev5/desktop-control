@@ -1,0 +1,187 @@
+{
+  "@@locale": "en",
+  "appTitle": "Desktop Control",
+  "hostStarting": "Starting…",
+  "pairDevice": "Pair a phone",
+  "pairingInstructions": "Open Desktop Control on your phone and scan this code. It works once and expires in {minutes} minutes.",
+  "@pairingInstructions": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "copyPairingLink": "Copy link",
+  "pairingLinkCopied": "Link copied",
+  "cancel": "Cancel",
+  "pairedDevices": "Paired phones",
+  "noPairedDevices": "No phone is paired yet.",
+  "deviceConnected": "Connected",
+  "deviceDisconnected": "Not connected",
+  "revokeDevice": "Remove access",
+  "retry": "Retry",
+  "scanInstructions": "On your computer, open Desktop Control, choose “Pair a phone” and scan the code.",
+  "cameraUnavailable": "The camera is not available. Allow its use or paste the link.",
+  "pairingLink": "Pairing link",
+  "pairWithLink": "Pair with link",
+  "pairingInProgress": "Pairing…",
+  "connecting": "Connecting…",
+  "volume": "Volume",
+  "volumeLevel": "{level}%",
+  "@volumeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "textToType": "Type on the computer",
+  "sendText": "Type",
+  "forgetHost": "Unpair this computer",
+  "errorVolumeUnavailable": "The computer's volume cannot be controlled right now.",
+  "errorTextInputUnavailable": "The computer cannot receive text right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.",
+  "errorInvalidCommand": "The text is empty, too long or contains characters that cannot be typed.",
+  "errorUnauthorized": "This phone no longer has access. Pair it again.",
+  "errorPairingRejected": "The code expired or was already used. Generate another one on the computer.",
+  "errorInvalidPairingLink": "That is not a Desktop Control code.",
+  "errorNetworkUnavailable": "The computer is not connected to any network.",
+  "errorHostUnreachable": "The computer did not answer. Check that Desktop Control is open there, that both are on the same network and that the firewall allows it.",
+  "errorHostIdentityMismatch": "The computer that answered is not the one you paired. The connection was blocked.",
+  "errorNotConnected": "The connection to the computer was lost.",
+  "errorServerStartFailed": "Desktop Control could not start. Another copy may already be open.",
+  "errorSecureStorageUnavailable": "The system's secure storage is not available. Unlock your keyring and retry.",
+  "errorUnexpected": "The operation could not be completed. Try again.",
+  "hostStopped": "The server is stopped. No phone can connect.",
+  "serverStatus": "Server",
+  "serverRunning": "Running",
+  "startServer": "Start server",
+  "stopServer": "Stop server",
+  "computerName": "Computer",
+  "networkAddresses": "Address",
+  "noNetworkAddress": "No network connection",
+  "security": "Security",
+  "certificateFingerprint": "Certificate fingerprint",
+  "fingerprintExplanation": "All traffic is encrypted. Your phone shows this same fingerprint in its settings.",
+  "openSettings": "Settings",
+  "forgetHostExplanation": "To control another computer, unpair this one first.",
+  "mouse": "Mouse",
+  "touchpadHint": "Slide to move the pointer. Tap to click.",
+  "leftClick": "Left click",
+  "middleClick": "Middle click",
+  "rightClick": "Right click",
+  "errorPointerUnavailable": "The computer's pointer cannot be controlled right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.",
+  "scrollWheel": "Mouse wheel",
+  "percentage": "{percentage}%",
+  "@percentage": {
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "pointerSensitivity": "Sensitivity",
+  "pointerSensitivityDescription": "How far the pointer moves for the same finger movement.",
+  "pointerAcceleration": "Acceleration",
+  "pointerAccelerationDescription": "How much further it goes when you move the finger fast. At 0% speed makes no difference.",
+  "media": "Media",
+  "keyboard": "Keyboard",
+  "previousTrack": "Previous",
+  "playPause": "Play or pause",
+  "nextTrack": "Next",
+  "keys": "Keys",
+  "modifiersHint": "To combine, tap one of these and then another key.",
+  "heldModifiers": "{modifiers} + …",
+  "@heldModifiers": {
+    "placeholders": {
+      "modifiers": {
+        "type": "String"
+      }
+    }
+  },
+  "pressAlone": "Press alone",
+  "commonKeys": "Common",
+  "characterKeys": "A–Z 0–9",
+  "functionKeys": "F1–F12",
+  "modifierControl": "Ctrl",
+  "modifierAlt": "Alt",
+  "modifierShift": "Shift",
+  "modifierMeta": "Super",
+  "keyEscape": "Esc",
+  "keyTab": "Tab",
+  "keyEnter": "Enter",
+  "keySpace": "Space",
+  "keyBackspace": "Backspace",
+  "keyInsert": "Ins",
+  "keyDelete": "Del",
+  "keyHome": "Home",
+  "keyEnd": "End",
+  "keyPageUp": "PgUp",
+  "keyPageDown": "PgDn",
+  "keyArrowUp": "Up arrow",
+  "keyArrowDown": "Down arrow",
+  "keyArrowLeft": "Left arrow",
+  "keyArrowRight": "Right arrow",
+  "keyPrintScreen": "PrtSc",
+  "errorKeyboardUnavailable": "The computer cannot receive that key right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.",
+  "revokeDeviceQuestion": "Remove access for {name}?",
+  "@revokeDeviceQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "revokeDeviceWarning": "It will be disconnected now. To use it again you will have to pair it.",
+  "forgetHostQuestion": "Unpair {name}?",
+  "@forgetHostQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetHostWarning": "To control it again you will have to scan a new code on the computer.",
+  "forgetHostAction": "Unpair",
+  "browser": "Browser",
+  "addressOrSearch": "Search or go to a page",
+  "openInNewTab": "Open in a new tab",
+  "browserBack": "Back",
+  "browserForward": "Forward",
+  "browserReload": "Reload",
+  "tabs": "Tabs",
+  "previousTab": "Previous",
+  "nextTab": "Next",
+  "newTab": "New",
+  "closeTab": "Close",
+  "reopenTab": "Reopen",
+  "zoomOut": "Smaller",
+  "resetZoom": "100%",
+  "zoomIn": "Larger",
+  "fullScreen": "Full",
+  "errorBrowserUnavailable": "No open browser was found. Go to a page to open the computer's default browser. On Linux, the other browser controls need an X11 session.",
+  "volumeDown": "Volume down",
+  "volumeUp": "Volume up",
+  "anyPlayer": "General",
+  "youtube": "YouTube",
+  "netflix": "Netflix",
+  "rewind": "Back 10 seconds",
+  "fastForward": "Forward 10 seconds",
+  "skipIntro": "Skip intro",
+  "captions": "Subtitles",
+  "slower": "Slower",
+  "faster": "Faster",
+  "openSite": "Open {site}",
+  "@openSite": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "errorVideoSiteUnavailable": "No browser is showing that page. Open it, or go to its tab on the computer.",
+  "serverStopped": "Stopped",
+  "openApp": "Open Desktop Control",
+  "quitApp": "Close server and quit"
+}

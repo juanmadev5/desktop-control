@@ -1,0 +1,25 @@
+{
+  "commit": "87cb4719a12a2f5b72e6c4eef2ac488e324d5522",
+  "stacks": [
+    "flutter"
+  ],
+  "restApi": true,
+  "files": {
+    "00-global/architecture-principles.md": "8bb7dade3a20b9d721fde918641a67823b93eb1421fdc8263cabdb0906fcfbbe",
+    "00-global/engineering-principles.md": "4b4fa6db424f989f0604f3aef36ce61393c70ef417240f4435f021c3335391e1",
+    "00-global/code-review.md": "7dfd92655eb34a214df4388e4e7afb27bccfd9ee43686b5888a829f69688c600",
+    "00-global/testing-principles.md": "e34704e805de4d8397cd4d49bdb9707ec51a1c28b68b04a9cf0b2cada87ebd86",
+    "00-global/error-handling-principles.md": "e7f21985ab286e15dbed4e73993470c1fa0e0a3ce9243b7d53e267563f3b2d13",
+    "00-global/sources-policy.md": "5878e2c411c11031c366d3c54e5ee4d8ae0253995244aa5973aaeb83c4908000",
+    "00-global/git-conventions.md": "cce6641baf0235be473d22d494164993b9a4dd28c064e3476c1a8e85ad515622",
+    "00-global/dependency-management.md": "f9edb8d2a8ae42c375bde8948905f923acad3a7f830abe5b35929dcd412aaaaf",
+    "00-global/docker.md": "db60e8668c64f46c72eb6c7228a4cb9da8f25c27686b1a8bf7a7fd4cbcb08dee",
+    "00-global/readme-conventions.md": "695adf3eeabfaf9571cd71765384638a308f510fb2b82d3e5e7139bd15794175",
+    "00-global/responsive-design.md": "773319aafe491b9139f0f6835cab79c75a9818bb7e2d73aac46d8a0f7003d3df",
+    "01-mobile/flutter/flutter.md": "cc515cd74e7e019c18471e552ff45b481b803cdb85e1cfacb8e4e32c885c9bf8",
+    "01-mobile/flutter/testing.md": "a873a004ecce1d00f523fccee8ae2b242973125e25117b56495e2a5bfd77a171",
+    "01-mobile/flutter/error-handling.md": "783029ba8524345f2e0273bd5da209f2eb8d5efbdea927150ca558cf408f6315",
+    "01-mobile/flutter/code-review.md": "775ccc7dbe3cc9717451cc64b898bd5f1d98da91e5b544a9f8566ff99a6d90fb",
+    "01-mobile/flutter/sources.md": "d6f01418675c66bd1ba877ebe6d03ad7b3b28514d1398b929cc6ec4d11e18419"
+  }
+}
