@@ -72,9 +72,10 @@ Release builds do not depend on the development tools:
    ```
 2. On the phone, with USB debugging enabled:
    ```bash
-   flutter build apk --release
-   adb install -r build/app/outputs/flutter-apk/app-release.apk
+   flutter build apk --release --split-per-abi --target-platform android-arm64 --split-debug-info=build/symbols
+   adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
    ```
+   The package only holds the code of 64-bit ARM phones, which makes it about a third of the size of one for every phone. For a 32-bit phone use `android-arm` and install `app-armeabi-v7a-release.apk`. Keep `build/symbols`: `flutter symbolize` needs it to read the stack traces of that build.
 
 Installing a new version keeps the pairing, as long as the Android package is signed with the same key.
 
@@ -88,7 +89,7 @@ There are no environment variables. The computer's certificate and the pairing t
 flutter analyze              # Static analysis
 flutter test                 # Unit, widget and loopback integration tests
 flutter gen-l10n             # Regenerate translations after editing the ARB files
-flutter build apk            # Android package
+flutter build apk            # Android package for every architecture
 flutter build linux          # Linux bundle
 flutter build windows        # Windows bundle (on Windows)
 ```
