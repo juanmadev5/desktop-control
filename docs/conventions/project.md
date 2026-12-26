@@ -27,6 +27,7 @@ Project-specific paths, decisions, and reference features built on top of `docs/
 - **System tray** → The icon, its menu and hiding the window live in the runners (`system_tray` in `linux/runner/` and `windows/runner/`); Dart only sends the texts and starts or stops the server. Never hide the window without a visible icon. Its icon is the one of the application. Only one instance runs; opening the application again shows its window.
 - **Text, keys and pointer on Wayland** → Not supported yet; they answer `textInputUnavailable`, `keyboardUnavailable` and `pointerUnavailable`.
 - **Computer window** → Limited to 360×480–640×900 and not maximizable, because its content is one narrow column. Set in `linux/runner/my_application.cc` and `windows/runner/win32_window.cpp`.
+- **Rendering on Linux** → By the CPU and without Impeller, set in `linux/runner/my_application.cc`. The window is small and mostly hidden, and OpenGL took about 22 MB of private memory more. Measure again before adding animations or going back.
 - **Destructive actions** (unpairing, removing a phone) → Always ask through `confirmDestructiveAction`.
 
 ## Reference features ("Adding something new")

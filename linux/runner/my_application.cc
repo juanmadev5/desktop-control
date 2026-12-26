@@ -20,6 +20,9 @@ static const int kMinHeight = 480;
 static const int kMaxWidth = 640;
 static const int kMaxHeight = 900;
 
+static const char kRendererVariable[] = "FLUTTER_LINUX_RENDERER";
+static const char kSoftwareRenderer[] = "software";
+
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
 // Called when first Flutter frame received.
@@ -45,6 +48,19 @@ static void disable_maximize(GtkWindow* window) {
       gtk_widget_get_window(GTK_WIDGET(window)),
       static_cast<GdkWMFunction>(GDK_FUNC_MOVE | GDK_FUNC_RESIZE |
                                  GDK_FUNC_MINIMIZE | GDK_FUNC_CLOSE));
+}
+
+// The window is small and spends most of its life hidden in the system tray, so
+// it is drawn by the CPU: OpenGL would keep its memory all that time. Impeller
+// has to be off because it aborts without OpenGL.
+static FlView* create_software_view(FlDartProject* project) {
+  fl_dart_project_set_enable_impeller(project, FALSE);
+  g_setenv(kRendererVariable, kSoftwareRenderer, TRUE);
+  FlView* view = fl_view_new(project);
+  // The browser this application opens would inherit it, and so would any
+  // Flutter application started from there.
+  g_unsetenv(kRendererVariable);
+  return view;
 }
 
 static void window_destroy_cb(MyApplication* self) {
@@ -83,7 +99,7 @@ static void my_application_activate(GApplication* application) {
   fl_dart_project_set_dart_entrypoint_arguments(
       project, self->dart_entrypoint_arguments);
 
-  FlView* view = fl_view_new(project);
+  FlView* view = create_software_view(project);
   GdkRGBA background_color;
   // Background defaults to black, override it here if necessary, e.g. #00000000
   // for transparent.

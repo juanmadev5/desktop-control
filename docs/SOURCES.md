@@ -2,6 +2,10 @@
 
 Official documentation consulted for this project beyond the stack's own index.
 
+## Flutter engine
+
+- How the Linux embedder chooses the renderer and Impeller: https://github.com/flutter/flutter/blob/3.50.4/engine/src/flutter/shell/platform/linux/fl_engine.cc
+
 ## material_ui
 
 - Migration from `flutter/material.dart` and localization delegates: https://pub.dev/packages/material_ui
