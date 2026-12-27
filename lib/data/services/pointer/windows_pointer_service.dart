@@ -1,10 +1,10 @@
 import 'dart:ffi';
 
-import 'package:ffi/ffi.dart';
 import 'package:win32/win32.dart';
 
 import '../../../domain/models/control_exception.dart';
 import '../../../domain/models/pointer_button.dart';
+import '../win32/windows_input.dart';
 import 'pointer_service.dart';
 
 /// Moves and clicks through `SendInput`.
@@ -39,26 +39,14 @@ class WindowsPointerService implements PointerService {
     int deltaX = 0,
     int deltaY = 0,
     int wheelDelta = 0,
-  }) => using((arena) {
-    final inputs = arena<INPUT>(events.length);
-    for (var i = 0; i < events.length; i++) {
-      inputs[i].type = INPUT_MOUSE;
-      inputs[i].mi
+  }) => WindowsInput.send(events.length, (inputs) {
+    for (final (index, event) in events.indexed) {
+      inputs[index].type = INPUT_MOUSE;
+      inputs[index].mi
         ..dx = deltaX
         ..dy = deltaY
         ..mouseData = wheelDelta
-        ..dwFlags = events[i];
+        ..dwFlags = event;
     }
-    final acceptedCount = SendInput(
-      events.length,
-      inputs,
-      sizeOf<INPUT>(),
-    ).value;
-    if (acceptedCount != events.length) {
-      throw const ControlException(
-        ControlErrorCode.pointerUnavailable,
-        'Windows blocked the input, the active window may be elevated',
-      );
-    }
-  });
+  }, failureCode: ControlErrorCode.pointerUnavailable);
 }

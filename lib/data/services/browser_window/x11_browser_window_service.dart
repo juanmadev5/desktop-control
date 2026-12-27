@@ -1,5 +1,6 @@
 import '../../../domain/models/control_exception.dart';
 import '../x11/window_manager_client.dart';
+import 'browser_window_focus.dart';
 import 'browser_window_service.dart';
 
 class X11BrowserWindowService implements BrowserWindowService {
@@ -29,19 +30,6 @@ class X11BrowserWindowService implements BrowserWindowService {
 
   /// Web applications in their own window have neither tabs nor address bar.
   static const String _webApplicationPrefix = 'crx_';
-  static const ControlException _noBrowser = ControlException(
-    ControlErrorCode.browserUnavailable,
-    'No browser window is open',
-  );
-  static const ControlException _noMatchingPage = ControlException(
-    ControlErrorCode.videoSiteUnavailable,
-    'No browser window shows the page',
-  );
-  static const Duration _pollInterval = Duration(milliseconds: 20);
-  static const Duration _focusTimeout = Duration(seconds: 1);
-
-  // The window manager announces the change slightly before it is complete.
-  static const Duration _settleDelay = Duration(milliseconds: 100);
 
   @override
   Future<void> focus({RegExp? pageTitle}) async {
@@ -56,7 +44,11 @@ class X11BrowserWindowService implements BrowserWindowService {
       if (isAlreadyActive) return;
       final browser = _findBrowser(windowManager, pageTitle);
       windowManager.requestActivation(browser);
-      await _waitUntilActive(windowManager, browser);
+      await BrowserWindowFocus.waitUntilActive(
+        () => windowManager.readActiveWindow() == browser,
+        failureMessage:
+            'The window manager did not bring the browser to the front',
+      );
     } finally {
       windowManager.close();
     }
@@ -68,7 +60,7 @@ class X11BrowserWindowService implements BrowserWindowService {
         .where((window) => _isTarget(windowManager, window, pageTitle))
         .toList();
     if (browsers.isEmpty) {
-      throw pageTitle == null ? _noBrowser : _noMatchingPage;
+      throw BrowserWindowFocus.notFound(pageTitle);
     }
     // Floating videos are browser windows too, always kept above the rest.
     return browsers.firstWhere(
@@ -92,22 +84,5 @@ class X11BrowserWindowService implements BrowserWindowService {
     final isBrowser = _browserClassPrefixes.any(classNames.last.startsWith);
     if (!isBrowser && !isWebApplication) return false;
     return pageTitle?.hasMatch(windowManager.readTitle(window)) ?? true;
-  }
-
-  Future<void> _waitUntilActive(
-    WindowManagerClient windowManager,
-    int window,
-  ) async {
-    final stopwatch = Stopwatch()..start();
-    while (windowManager.readActiveWindow() != window) {
-      if (stopwatch.elapsed > _focusTimeout) {
-        throw const ControlException(
-          ControlErrorCode.browserUnavailable,
-          'The window manager did not bring the browser to the front',
-        );
-      }
-      await Future<void>.delayed(_pollInterval);
-    }
-    await Future<void>.delayed(_settleDelay);
   }
 }

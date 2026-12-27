@@ -1,15 +1,17 @@
 import 'dart:ffi';
 
-import 'package:ffi/ffi.dart';
 import 'package:win32/win32.dart';
 
 import '../../../domain/models/control_exception.dart';
 import '../../../domain/models/keyboard_key.dart';
+import '../win32/windows_input.dart';
 import 'keyboard_service.dart';
 
 /// Presses keys through `SendInput`.
 class WindowsKeyboardService implements KeyboardService {
   const WindowsKeyboardService();
+
+  static const int _eventsPerKey = 2;
 
   /// Keys that share their scan code with the numeric keypad or lack one in the
   /// original layout: without the extended flag they act as another key.
@@ -41,9 +43,8 @@ class WindowsKeyboardService implements KeyboardService {
       if (key != null)
         (code: _keyCode(key), isExtended: _extendedKeys.contains(key)),
     ];
-    using((arena) {
-      final eventCount = keys.length * 2;
-      final inputs = arena<INPUT>(eventCount);
+    final eventCount = keys.length * _eventsPerKey;
+    WindowsInput.send(eventCount, (inputs) {
       for (final (index, (:code, :isExtended)) in keys.indexed) {
         final extendedFlag = isExtended ? KEYEVENTF_EXTENDEDKEY : 0;
         _fillEvent(inputs[index], code, extendedFlag);
@@ -54,18 +55,7 @@ class WindowsKeyboardService implements KeyboardService {
           extendedFlag | KEYEVENTF_KEYUP,
         );
       }
-      final acceptedCount = SendInput(
-        eventCount,
-        inputs,
-        sizeOf<INPUT>(),
-      ).value;
-      if (acceptedCount != eventCount) {
-        throw const ControlException(
-          ControlErrorCode.keyboardUnavailable,
-          'Windows blocked the input, the active window may be elevated',
-        );
-      }
-    });
+    }, failureCode: ControlErrorCode.keyboardUnavailable);
   }
 
   void _fillEvent(INPUT input, VIRTUAL_KEY code, int flags) {
@@ -118,8 +108,12 @@ class WindowsKeyboardService implements KeyboardService {
     KeyboardKey.f11 => VK_F11,
     KeyboardKey.f12 => VK_F12,
     // Letters and digits have their own uppercase character as key code.
-    KeyboardKey(:final character) => VIRTUAL_KEY(
-      character!.toUpperCase().codeUnitAt(0),
+    KeyboardKey(:final character?) => VIRTUAL_KEY(
+      character.toUpperCase().codeUnitAt(0),
+    ),
+    _ => throw ControlException(
+      ControlErrorCode.keyboardUnavailable,
+      'The key ${key.name} has no code on Windows',
     ),
   };
 }

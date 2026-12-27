@@ -1,9 +1,9 @@
 import 'dart:ffi';
 
-import 'package:ffi/ffi.dart';
 import 'package:win32/win32.dart';
 
 import '../../../domain/models/control_exception.dart';
+import '../win32/windows_input.dart';
 import 'text_input_service.dart';
 
 /// Types text through `SendInput`, which accepts UTF-16 units directly and so
@@ -26,21 +26,14 @@ class WindowsTextInputService implements TextInputService {
     }
   }
 
-  void _sendUnits(List<int> units) => using((arena) {
-    final eventCount = units.length * _eventsPerUnit;
-    final inputs = arena<INPUT>(eventCount);
-    for (var i = 0; i < units.length; i++) {
-      _fillEvent(inputs[i * _eventsPerUnit], units[i], isRelease: false);
-      _fillEvent(inputs[i * _eventsPerUnit + 1], units[i], isRelease: true);
-    }
-    final acceptedCount = SendInput(eventCount, inputs, sizeOf<INPUT>()).value;
-    if (acceptedCount != eventCount) {
-      throw const ControlException(
-        ControlErrorCode.textInputUnavailable,
-        'Windows blocked the input, the active window may be elevated',
-      );
-    }
-  });
+  void _sendUnits(List<int> units) =>
+      WindowsInput.send(units.length * _eventsPerUnit, (inputs) {
+        for (final (index, unit) in units.indexed) {
+          final firstEvent = index * _eventsPerUnit;
+          _fillEvent(inputs[firstEvent], unit, isRelease: false);
+          _fillEvent(inputs[firstEvent + 1], unit, isRelease: true);
+        }
+      }, failureCode: ControlErrorCode.textInputUnavailable);
 
   void _fillEvent(INPUT input, int unit, {required bool isRelease}) {
     input.type = INPUT_KEYBOARD;

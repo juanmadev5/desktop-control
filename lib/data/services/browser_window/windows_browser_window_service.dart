@@ -3,7 +3,7 @@ import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 import 'package:win32/win32.dart';
 
-import '../../../domain/models/control_exception.dart';
+import 'browser_window_focus.dart';
 import 'browser_window_service.dart';
 
 class WindowsBrowserWindowService implements BrowserWindowService {
@@ -29,17 +29,6 @@ class WindowsBrowserWindowService implements BrowserWindowService {
   static const int _maxClassLength = 256;
   static const int _maxTitleLength = 1024;
   static const int _maxPathLength = 32768;
-  static const ControlException _noBrowser = ControlException(
-    ControlErrorCode.browserUnavailable,
-    'No browser window is open',
-  );
-  static const ControlException _noMatchingPage = ControlException(
-    ControlErrorCode.videoSiteUnavailable,
-    'No browser window shows the page',
-  );
-  static const Duration _pollInterval = Duration(milliseconds: 20);
-  static const Duration _focusTimeout = Duration(seconds: 1);
-  static const Duration _settleDelay = Duration(milliseconds: 100);
 
   @override
   Future<void> focus({RegExp? pageTitle}) async {
@@ -47,7 +36,10 @@ class WindowsBrowserWindowService implements BrowserWindowService {
     final browser = _findBrowser(pageTitle);
     if (IsIconic(browser)) ShowWindow(browser, SW_RESTORE);
     _bringToFront(browser);
-    await _waitUntilActive(browser);
+    await BrowserWindowFocus.waitUntilActive(
+      () => GetForegroundWindow().address == browser.address,
+      failureMessage: 'Windows did not bring the browser to the front',
+    );
   }
 
   /// Walks the windows from the front to the back.
@@ -57,7 +49,7 @@ class WindowsBrowserWindowService implements BrowserWindowService {
       if (_isTarget(window, pageTitle)) return window;
       window = GetWindow(window, GW_HWNDNEXT).value;
     }
-    throw pageTitle == null ? _noBrowser : _noMatchingPage;
+    throw BrowserWindowFocus.notFound(pageTitle);
   }
 
   bool _isTarget(HWND window, RegExp? pageTitle) {
@@ -126,18 +118,4 @@ class WindowsBrowserWindowService implements BrowserWindowService {
       ..ki.dwFlags = flags;
     SendInput(1, input, sizeOf<INPUT>());
   });
-
-  Future<void> _waitUntilActive(HWND window) async {
-    final stopwatch = Stopwatch()..start();
-    while (GetForegroundWindow().address != window.address) {
-      if (stopwatch.elapsed > _focusTimeout) {
-        throw const ControlException(
-          ControlErrorCode.browserUnavailable,
-          'Windows did not bring the browser to the front',
-        );
-      }
-      await Future<void>.delayed(_pollInterval);
-    }
-    await Future<void>.delayed(_settleDelay);
-  }
 }
