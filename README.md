@@ -63,7 +63,14 @@ sudo ufw allow from 192.168.0.0/16 to any port 47800 proto tcp
 
 ## Installing it
 
-Release builds do not depend on the development tools:
+The [releases](https://github.com/juanmadev5/desktop-control/releases) have the Windows version and the Android package for 64-bit ARM phones:
+
+1. On the computer, extract the whole zip to a permanent folder and run `desktop_control.exe` from there. It needs the [Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) for x64.
+2. On the phone, open the APK and allow installing from that source.
+
+### Building it
+
+For Linux, or to use your own signing key. Release builds do not depend on the development tools:
 
 1. On the computer, copy the whole bundle to a permanent folder and run `desktop_control` from there. It does not work without the files next to it.
    ```bash
@@ -76,6 +83,8 @@ Release builds do not depend on the development tools:
    adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
    ```
    The package only holds the code of 64-bit ARM phones, which makes it about a third of the size of one for every phone. For a 32-bit phone use `android-arm` and install `app-armeabi-v7a-release.apk`. Keep `build/symbols`: `flutter symbolize` needs it to read the stack traces of that build.
+
+   On Windows, if it fails with `Could not close incremental caches`, the project and the packages are on different drives: add `-P kotlin.incremental=false`.
 
 Installing a new version keeps the pairing, as long as the Android package is signed with the same key.
 
