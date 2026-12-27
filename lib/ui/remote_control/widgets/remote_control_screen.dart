@@ -98,12 +98,16 @@ class _RemoteControlScreenState extends State<RemoteControlScreen> {
                 ],
               ),
             },
-            bottomNavigationBar: state is RemoteControlConnected && !isLandscape
-                ? _ModeBar(selectedMode: _selectedMode, onSelected: _selectMode)
-                : null,
+            bottomNavigationBar: _buildModeBar(state, isLandscape: isLandscape),
           );
         },
       );
+
+  /// Null in landscape, where the rail takes its place.
+  Widget? _buildModeBar(RemoteControlState state, {required bool isLandscape}) {
+    if (isLandscape || state is! RemoteControlConnected) return null;
+    return _ModeBar(selectedMode: _selectedMode, onSelected: _selectMode);
+  }
 
   /// Volume and text changes only redraw their own card: redrawing every mode
   /// while a slider moves makes it stutter.

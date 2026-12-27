@@ -58,9 +58,11 @@ class _PointerButton extends StatelessWidget {
           ),
         ),
         onPressed: onPressed,
-        child: button == PointerButton.middle
-            ? Icon(Icons.mouse, semanticLabel: label)
-            : Text(label, textAlign: TextAlign.center),
+        child: switch (button) {
+          PointerButton.middle => Icon(Icons.mouse, semanticLabel: label),
+          PointerButton.left ||
+          PointerButton.right => Text(label, textAlign: TextAlign.center),
+        },
       ),
     );
   }

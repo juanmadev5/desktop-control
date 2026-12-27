@@ -1,3 +1,4 @@
+import '../../domain/models/control_exception.dart';
 import '../../domain/models/keyboard_key.dart';
 import '../../domain/models/video_site.dart';
 import 'browser_shortcuts.dart';
@@ -35,7 +36,11 @@ abstract final class VideoShortcuts {
       switch (site) {
         VideoSite.youtube => _youtube,
         VideoSite.netflix => _netflix,
-      }[action]!;
+      }[action] ??
+      (throw ControlException(
+        ControlErrorCode.invalidCommand,
+        '${site.name} has no shortcut for ${action.name}',
+      ));
 
   /// Matches the title of the windows that show [site], such as
   /// "(3) A video - YouTube - Google Chrome".

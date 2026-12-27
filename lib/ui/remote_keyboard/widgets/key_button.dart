@@ -29,20 +29,25 @@ class KeyButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSizes.keyCornerRadius),
       ),
     );
-    final content = icon == null
-        ? FittedBox(fit: BoxFit.scaleDown, child: Text(label))
-        : Icon(icon, semanticLabel: label);
     return MergeSemantics(
-      child: Semantics(
-        toggled: isHeld,
-        child: isHeld ?? false
-            ? FilledButton(style: style, onPressed: onPressed, child: content)
-            : FilledButton.tonal(
-                style: style,
-                onPressed: onPressed,
-                child: content,
-              ),
-      ),
+      child: Semantics(toggled: isHeld, child: _buildButton(style)),
     );
+  }
+
+  Widget _buildButton(ButtonStyle style) {
+    final content = _buildContent();
+    if (isHeld ?? false) {
+      return FilledButton(style: style, onPressed: onPressed, child: content);
+    }
+    return FilledButton.tonal(
+      style: style,
+      onPressed: onPressed,
+      child: content,
+    );
+  }
+
+  Widget _buildContent() {
+    if (icon case final icon?) return Icon(icon, semanticLabel: label);
+    return FittedBox(fit: BoxFit.scaleDown, child: Text(label));
   }
 }

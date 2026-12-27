@@ -1,5 +1,8 @@
 /// Turns what is written on the phone into a page, as an address bar would.
 abstract final class BrowserAddress {
+  static const String _searchHost = 'www.google.com';
+  static const String _searchPath = '/search';
+  static const String _searchWordsKey = 'q';
   static final RegExp _webAddress = RegExp(
     r'^https?://[^\s/?#]+\S*$',
     caseSensitive: false,
@@ -27,5 +30,5 @@ abstract final class BrowserAddress {
   }
 
   static Uri _search(String words) =>
-      Uri.https('www.google.com', '/search', {'q': words});
+      Uri.https(_searchHost, _searchPath, {_searchWordsKey: words});
 }

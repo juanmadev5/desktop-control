@@ -132,14 +132,16 @@ abstract final class RemoteCommandCodec {
   static PressKeysCommand _decodePressKeys(Map<String, Object?> payload) {
     final modifierByName = KeyModifier.values.asNameMap();
     final keyByName = KeyboardKey.values.asNameMap();
+    final modifiers = {
+      for (final name in _read<List<Object?>>(payload, _modifiersKey))
+        modifierByName[name] ?? (throw _malformed),
+    };
+    if (!payload.containsKey(_pressedKeyKey)) {
+      return PressKeysCommand(modifiers);
+    }
     return PressKeysCommand(
-      {
-        for (final name in _read<List<Object?>>(payload, _modifiersKey))
-          modifierByName[name] ?? (throw _malformed),
-      },
-      payload.containsKey(_pressedKeyKey)
-          ? keyByName[payload[_pressedKeyKey]] ?? (throw _malformed)
-          : null,
+      modifiers,
+      keyByName[payload[_pressedKeyKey]] ?? (throw _malformed),
     );
   }
 

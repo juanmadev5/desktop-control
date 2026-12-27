@@ -45,7 +45,8 @@ class RemotePointerCubit extends Cubit<RemotePointerState> {
     final preferences = _pointerPreferences.preferences;
     final milliseconds =
         elapsed.inMicroseconds / Duration.microsecondsPerMillisecond;
-    final speed = milliseconds > 0 ? delta.distance / milliseconds : 0.0;
+    var speed = 0.0;
+    if (milliseconds > 0) speed = delta.distance / milliseconds;
     final extraGain = min(speed * _extraGainPerSpeed, _maxExtraGain);
     return _fractionOf(preferences.sensitivity) *
         (1 + extraGain * _fractionOf(preferences.acceleration));

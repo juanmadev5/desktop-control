@@ -14,7 +14,7 @@ class WindowsDefaultBrowserService implements DefaultBrowserService {
 
   @override
   Future<void> open(Uri page) async => using((arena) {
-    final result = ShellExecute(
+    final launchCode = ShellExecute(
       null,
       PCWSTR(_openVerb.toNativeUtf16(allocator: arena)),
       PCWSTR(page.toString().toNativeUtf16(allocator: arena)),
@@ -22,10 +22,10 @@ class WindowsDefaultBrowserService implements DefaultBrowserService {
       null,
       SW_SHOWNORMAL,
     ).address;
-    if (result > _lastErrorResult) return;
+    if (launchCode > _lastErrorResult) return;
     throw ControlException(
       ControlErrorCode.browserUnavailable,
-      'The default browser did not start: $result',
+      'The default browser did not start: $launchCode',
     );
   });
 }

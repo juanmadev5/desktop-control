@@ -23,6 +23,10 @@ class ChannelSystemTrayService implements SystemTrayService {
   );
   static const String _updateMethod = 'update';
   static const String _toggleServerMethod = 'toggleServer';
+  static const String _tooltipKey = 'tooltip';
+  static const String _openLabelKey = 'open';
+  static const String _toggleServerLabelKey = 'toggleServer';
+  static const String _quitLabelKey = 'quit';
 
   final _serverToggles = StreamController<void>.broadcast();
 
@@ -32,10 +36,10 @@ class ChannelSystemTrayService implements SystemTrayService {
   @override
   Future<void> update(TrayMenu menu) =>
       _channel.invokeMethod<void>(_updateMethod, {
-        'tooltip': menu.tooltip,
-        'open': menu.openLabel,
-        'toggleServer': menu.toggleServerLabel,
-        'quit': menu.quitLabel,
+        _tooltipKey: menu.tooltip,
+        _openLabelKey: menu.openLabel,
+        _toggleServerLabelKey: menu.toggleServerLabel,
+        _quitLabelKey: menu.quitLabel,
       });
 
   Future<void> _handleCall(MethodCall call) async {

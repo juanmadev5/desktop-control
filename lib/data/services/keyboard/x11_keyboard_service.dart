@@ -1,5 +1,6 @@
 import '../../../domain/models/control_exception.dart';
 import '../../../domain/models/keyboard_key.dart';
+import '../x11/x11_bindings.dart';
 import '../x11/x11_connection.dart';
 import 'keyboard_service.dart';
 
@@ -21,12 +22,22 @@ class X11KeyboardService implements KeyboardService {
         if (key != null) _keycodeOf(connection, _keysym(key)),
       ];
       for (final keycode in keycodes) {
-        connection.bindings.fakeKeyEvent(connection.display, keycode, 1, 0);
+        connection.bindings.fakeKeyEvent(
+          connection.display,
+          keycode,
+          X11Argument.press,
+          X11Argument.noDelay,
+        );
       }
       for (final keycode in keycodes.reversed) {
-        connection.bindings.fakeKeyEvent(connection.display, keycode, 0, 0);
+        connection.bindings.fakeKeyEvent(
+          connection.display,
+          keycode,
+          X11Argument.release,
+          X11Argument.noDelay,
+        );
       }
-      connection.bindings.sync(connection.display, 0);
+      connection.bindings.sync(connection.display, X11Argument.keepEvents);
     } finally {
       connection.close();
     }
@@ -88,6 +99,10 @@ class X11KeyboardService implements KeyboardService {
     KeyboardKey.f11 => 0xFFC8,
     KeyboardKey.f12 => 0xFFC9,
     // Letters, digits and signs have their own character code as keysym.
-    KeyboardKey(:final character) => character!.codeUnitAt(0),
+    KeyboardKey(:final character?) => character.codeUnitAt(0),
+    _ => throw ControlException(
+      ControlErrorCode.keyboardUnavailable,
+      'The key ${key.name} has no keysym on X11',
+    ),
   };
 }

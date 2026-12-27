@@ -35,6 +35,16 @@ final class XkbState extends Struct {
 
 typedef DisplayPointer = Pointer<Void>;
 
+/// Values of the plain integers that Xlib and XTEST take.
+abstract final class X11Argument {
+  static const int press = 1;
+  static const int release = 0;
+  static const int noDelay = 0;
+
+  /// Synchronizes without discarding the events that are waiting.
+  static const int keepEvents = 0;
+}
+
 /// Minimal bindings to the libX11 and libXtst functions used to simulate input.
 class X11Bindings {
   X11Bindings()

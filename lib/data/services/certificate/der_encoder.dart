@@ -11,6 +11,8 @@ abstract final class DerEncoder {
   static const int _setTag = 0x31;
   static const int _signBit = 0x80;
   static const int _longLengthFlag = 0x80;
+  static const int _bitsPerByte = 8;
+  static const int _byteMask = 0xFF;
 
   static Uint8List sequence(List<Uint8List> elements) =>
       _tagged(_sequenceTag, _concatenate(elements));
@@ -50,8 +52,8 @@ abstract final class DerEncoder {
   static List<int> _length(int length) {
     if (length < _longLengthFlag) return [length];
     final lengthBytes = <int>[];
-    for (var remaining = length; remaining > 0; remaining >>= 8) {
-      lengthBytes.insert(0, remaining & 0xFF);
+    for (var remaining = length; remaining > 0; remaining >>= _bitsPerByte) {
+      lengthBytes.insert(0, remaining & _byteMask);
     }
     return [_longLengthFlag | lengthBytes.length, ...lengthBytes];
   }

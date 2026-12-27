@@ -168,19 +168,18 @@ class _HeldModifiersRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
     final hasHeldModifiers = heldModifiers.isNotEmpty;
-    final heldLabels = KeyModifier.values
-        .where(heldModifiers.contains)
-        .map(localizations.modifierLabel)
-        .join(' + ');
+    var hint = localizations.modifiersHint;
+    if (hasHeldModifiers) {
+      final heldLabels = KeyModifier.values
+          .where(heldModifiers.contains)
+          .map(localizations.modifierLabel)
+          .join(' + ');
+      hint = localizations.heldModifiers(heldLabels);
+    }
     return Row(
       children: [
         Expanded(
-          child: Text(
-            hasHeldModifiers
-                ? localizations.heldModifiers(heldLabels)
-                : localizations.modifiersHint,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          child: Text(hint, style: Theme.of(context).textTheme.bodySmall),
         ),
         TextButton(
           onPressed: hasHeldModifiers ? onPressed : null,

@@ -1,5 +1,6 @@
 import '../../../domain/models/control_exception.dart';
 import '../../../domain/models/pointer_button.dart';
+import '../x11/x11_bindings.dart';
 import '../x11/x11_connection.dart';
 import 'pointer_service.dart';
 
@@ -21,8 +22,13 @@ class X11PointerService implements PointerService {
   @override
   Future<void> moveBy(int deltaX, int deltaY) async {
     _connection.bindings
-      ..fakeRelativeMotion(_connection.display, deltaX, deltaY, 0)
-      ..sync(_connection.display, 0);
+      ..fakeRelativeMotion(
+        _connection.display,
+        deltaX,
+        deltaY,
+        X11Argument.noDelay,
+      )
+      ..sync(_connection.display, X11Argument.keepEvents);
   }
 
   @override
@@ -33,7 +39,7 @@ class X11PointerService implements PointerService {
       PointerButton.right => _rightButton,
     };
     _press(buttonNumber);
-    _connection.bindings.sync(_connection.display, 0);
+    _connection.bindings.sync(_connection.display, X11Argument.keepEvents);
   }
 
   // X11 reports each notch of the wheel as a click of its own button.
@@ -43,10 +49,20 @@ class X11PointerService implements PointerService {
     for (var i = 0; i < notches.abs(); i++) {
       _press(buttonNumber);
     }
-    _connection.bindings.sync(_connection.display, 0);
+    _connection.bindings.sync(_connection.display, X11Argument.keepEvents);
   }
 
   void _press(int buttonNumber) => _connection.bindings
-    ..fakeButtonEvent(_connection.display, buttonNumber, 1, 0)
-    ..fakeButtonEvent(_connection.display, buttonNumber, 0, 0);
+    ..fakeButtonEvent(
+      _connection.display,
+      buttonNumber,
+      X11Argument.press,
+      X11Argument.noDelay,
+    )
+    ..fakeButtonEvent(
+      _connection.display,
+      buttonNumber,
+      X11Argument.release,
+      X11Argument.noDelay,
+    );
 }

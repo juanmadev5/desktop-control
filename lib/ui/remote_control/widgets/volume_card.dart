@@ -71,6 +71,16 @@ class _VolumeControlsState extends State<_VolumeControls> {
     if (_level != previousLevel) widget.onLevelChanged(_level);
   }
 
+  /// Null when the level is already at the limit in the direction of [delta].
+  VoidCallback? _stepperOf(int delta) {
+    final nextLevel = (_level + delta).clamp(
+      VolumeState.minLevel,
+      VolumeState.maxLevel,
+    );
+    if (nextLevel == _level) return null;
+    return () => widget.onLevelStepped(delta);
+  }
+
   int get _level => _draggedLevel?.round() ?? widget.volume.level;
 
   @override
@@ -104,9 +114,7 @@ class _VolumeControlsState extends State<_VolumeControls> {
             IconButton.filledTonal(
               tooltip: localizations.volumeDown,
               icon: const Icon(Icons.remove),
-              onPressed: _level > VolumeState.minLevel
-                  ? () => widget.onLevelStepped(-_step)
-                  : null,
+              onPressed: _stepperOf(-_step),
             ),
             Text(
               localizations.volumeLevel(_level),
@@ -115,9 +123,7 @@ class _VolumeControlsState extends State<_VolumeControls> {
             IconButton.filledTonal(
               tooltip: localizations.volumeUp,
               icon: const Icon(Icons.add),
-              onPressed: _level < VolumeState.maxLevel
-                  ? () => widget.onLevelStepped(_step)
-                  : null,
+              onPressed: _stepperOf(_step),
             ),
           ],
         ),

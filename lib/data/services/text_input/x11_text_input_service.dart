@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'dart:math';
 
 import 'package:ffi/ffi.dart';
 
@@ -38,6 +39,9 @@ class _KeyStroke {
 class _X11TypingSession {
   _X11TypingSession(this._bindings, this._display);
 
+  static const int _lineFeed = 0x0A;
+  static const int _tab = 0x09;
+  static const int _lastLatin1Rune = 0xFF;
   static const int _noSymbol = 0;
   static const int _returnKeysym = 0xFF0D;
   static const int _tabKeysym = 0xFF09;
@@ -87,7 +91,7 @@ class _X11TypingSession {
       }
     } finally {
       if (isCapsLockOn) _setCapsLock(isOn: true);
-      _bindings.sync(_display, 0);
+      _bindings.sync(_display, X11Argument.keepEvents);
     }
   }
 
@@ -202,9 +206,7 @@ class _X11TypingSession {
         'The keyboard layout has no unused keycodes',
       );
     }
-    final assignmentCount = missingKeysyms.length < reusableKeycodes.length
-        ? missingKeysyms.length
-        : reusableKeycodes.length;
+    final assignmentCount = min(missingKeysyms.length, reusableKeycodes.length);
     // Keys already typed must be read before their keycode changes meaning.
     await Future<void>.delayed(_reassignmentPause);
     for (var i = 0; i < assignmentCount; i++) {
@@ -234,7 +236,7 @@ class _X11TypingSession {
         1,
       );
     });
-    _bindings.sync(_display, 0);
+    _bindings.sync(_display, X11Argument.keepEvents);
   }
 
   Future<int> _typeAvailable(Iterable<int> keysyms) async {
@@ -256,15 +258,35 @@ class _X11TypingSession {
         if (stroke.modifiers & modifier != 0) keycode,
     ];
     for (final keycode in modifierKeycodes) {
-      _bindings.fakeKeyEvent(_display, keycode, 1, 0);
+      _bindings.fakeKeyEvent(
+        _display,
+        keycode,
+        X11Argument.press,
+        X11Argument.noDelay,
+      );
     }
     _bindings
-      ..fakeKeyEvent(_display, stroke.keycode, 1, 0)
-      ..fakeKeyEvent(_display, stroke.keycode, 0, 0);
+      ..fakeKeyEvent(
+        _display,
+        stroke.keycode,
+        X11Argument.press,
+        X11Argument.noDelay,
+      )
+      ..fakeKeyEvent(
+        _display,
+        stroke.keycode,
+        X11Argument.release,
+        X11Argument.noDelay,
+      );
     for (final keycode in modifierKeycodes.reversed) {
-      _bindings.fakeKeyEvent(_display, keycode, 0, 0);
+      _bindings.fakeKeyEvent(
+        _display,
+        keycode,
+        X11Argument.release,
+        X11Argument.noDelay,
+      );
     }
-    _bindings.sync(_display, 0);
+    _bindings.sync(_display, X11Argument.keepEvents);
   }
 
   void _setCapsLock({required bool isOn}) => _bindings.lockModifiers(
@@ -275,9 +297,9 @@ class _X11TypingSession {
   );
 
   int _keysymOf(int rune) {
-    if (rune == 0x0A) return _returnKeysym;
-    if (rune == 0x09) return _tabKeysym;
-    final isLatin1 = rune <= 0xFF;
-    return isLatin1 ? rune : _unicodeKeysymFlag | rune;
+    if (rune == _lineFeed) return _returnKeysym;
+    if (rune == _tab) return _tabKeysym;
+    if (rune <= _lastLatin1Rune) return rune;
+    return _unicodeKeysymFlag | rune;
   }
 }

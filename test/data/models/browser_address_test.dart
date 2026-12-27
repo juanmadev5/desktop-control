@@ -28,10 +28,10 @@ void main() {
   pageByAddress.forEach((address, page) {
     test('given "$address" when opening it then the page is $page', () {
       // When
-      final result = BrowserAddress.toPage(address);
+      final openedPage = BrowserAddress.toPage(address);
 
       // Then
-      expect(result.toString(), page);
+      expect(openedPage.toString(), page);
     });
   });
 }
