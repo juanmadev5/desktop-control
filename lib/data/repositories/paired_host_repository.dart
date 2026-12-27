@@ -4,6 +4,7 @@ import '../../domain/models/device_credential.dart';
 import '../../domain/models/paired_host.dart';
 import '../../domain/models/pairing_offer.dart';
 import '../models/pairing_link_codec.dart';
+import '../models/stored_content.dart';
 import '../services/network/control_client_service.dart';
 import '../services/network/device_name_service.dart';
 import '../services/secure_storage/secure_storage_service.dart';
@@ -70,18 +71,26 @@ class SecurePairedHostRepository implements PairedHostRepository {
   });
 
   PairedHost _decode(String stored) {
-    final fields = jsonDecode(stored) as Map<String, Object?>;
-    return PairedHost(
-      endpoint: HostEndpoint(
-        name: fields[_nameKey]! as String,
-        addresses: (fields[_addressesKey]! as List<Object?>).cast<String>(),
-        port: fields[_portKey]! as int,
-        fingerprint: fields[_fingerprintKey]! as String,
-      ),
-      credential: DeviceCredential(
-        deviceId: fields[_deviceIdKey]! as String,
-        token: fields[_tokenKey]! as String,
-      ),
-    );
+    if (StoredContent.decode(stored)
+        case {
+          _nameKey: final String name,
+          _addressesKey: final List<Object?> addresses,
+          _portKey: final int port,
+          _fingerprintKey: final String fingerprint,
+          _deviceIdKey: final String deviceId,
+          _tokenKey: final String token,
+        }
+        when addresses.every((address) => address is String)) {
+      return PairedHost(
+        endpoint: HostEndpoint(
+          name: name,
+          addresses: addresses.cast<String>(),
+          port: port,
+          fingerprint: fingerprint,
+        ),
+        credential: DeviceCredential(deviceId: deviceId, token: token),
+      );
+    }
+    throw StoredContent.damaged;
   }
 }

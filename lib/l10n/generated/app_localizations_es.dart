@@ -140,6 +140,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El almacén seguro del sistema no está disponible. Desbloquea el llavero y reintenta.';
 
   @override
+  String get errorStoredDataDamaged =>
+      'Los datos guardados están dañados. No se borró nada. Para empezar de cero, elimina los datos de Desktop Control del almacén seguro del sistema y vuelve a emparejar.';
+
+  @override
   String get errorUnexpected =>
       'No se pudo completar la operación. Inténtalo de nuevo.';
 

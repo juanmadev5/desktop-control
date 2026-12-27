@@ -118,6 +118,37 @@ void main() {
   );
 
   blocTest<HostCubit, HostState>(
+    'given damaged data when starting then it reports the failure',
+    setUp: () => when(identities.load).thenThrow(
+      const ControlException(ControlErrorCode.storedDataDamaged, 'damaged'),
+    ),
+    build: build,
+    act: (cubit) => cubit.start(),
+    expect: () => [
+      isA<HostStarting>(),
+      isA<HostUnavailable>().having(
+        (state) => state.code,
+        'code',
+        ControlErrorCode.storedDataDamaged,
+      ),
+    ],
+  );
+
+  blocTest<HostCubit, HostState>(
+    'given an unreadable network when starting then the port is released',
+    setUp: () => when(remoteAccess.readEndpoint).thenThrow(
+      const ControlException(ControlErrorCode.networkUnavailable, 'none'),
+    ),
+    build: build,
+    act: (cubit) => cubit.start(),
+    expect: () => [isA<HostStarting>(), isA<HostUnavailable>()],
+    verify: (_) => verifyInOrder([
+      () => remoteAccess.start(any(), any()),
+      remoteAccess.stop,
+    ]),
+  );
+
+  blocTest<HostCubit, HostState>(
     'given an open pairing when the server stops then the code is discarded',
     build: build,
     act: (cubit) async {

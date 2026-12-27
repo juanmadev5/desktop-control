@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import '../../core/secure_random.dart';
 import '../../domain/models/device_credential.dart';
 import '../../domain/models/paired_device.dart';
+import '../models/stored_content.dart';
 import '../models/stored_device.dart';
 import '../services/secure_storage/secure_storage_service.dart';
 
@@ -52,10 +53,16 @@ class SecurePairedDeviceRepository implements PairedDeviceRepository {
   Future<void> load() async {
     final stored = await _storage.read(_storageKey);
     if (stored == null) return;
-    final storedDevices = (jsonDecode(stored) as List<Object?>)
-        .cast<Map<String, Object?>>()
-        .map(StoredDevice.fromJson);
-    _publish({for (final stored in storedDevices) stored.device.id: stored});
+    final entries = StoredContent.decode(stored);
+    if (entries is! List<Object?>) throw StoredContent.damaged;
+    final storedDevices = [
+      for (final entry in entries)
+        StoredDevice.tryParse(entry) ?? (throw StoredContent.damaged),
+    ];
+    _publish({
+      for (final storedDevice in storedDevices)
+        storedDevice.device.id: storedDevice,
+    });
   }
 
   @override

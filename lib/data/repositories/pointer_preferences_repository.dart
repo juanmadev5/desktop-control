@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../domain/models/pointer_preferences.dart';
+import '../models/stored_content.dart';
 import '../services/secure_storage/secure_storage_service.dart';
 
 abstract interface class PointerPreferencesRepository {
@@ -29,11 +30,7 @@ class StoredPointerPreferencesRepository
   Future<void> load() async {
     final stored = await _storage.read(_storageKey);
     if (stored == null) return;
-    final fields = jsonDecode(stored) as Map<String, Object?>;
-    _preferences = PointerPreferences(
-      sensitivity: fields[_sensitivityKey]! as int,
-      acceleration: fields[_accelerationKey]! as int,
-    );
+    _preferences = _decode(stored);
   }
 
   @override
@@ -46,5 +43,24 @@ class StoredPointerPreferencesRepository
         _accelerationKey: preferences.acceleration,
       }),
     );
+  }
+
+  PointerPreferences _decode(String stored) {
+    if (StoredContent.decode(stored) case {
+      _sensitivityKey:
+          final int sensitivity &&
+          >= PointerPreferences.minSensitivity &&
+          <= PointerPreferences.maxPercentage,
+      _accelerationKey:
+          final int acceleration &&
+          >= PointerPreferences.minAcceleration &&
+          <= PointerPreferences.maxPercentage,
+    }) {
+      return PointerPreferences(
+        sensitivity: sensitivity,
+        acceleration: acceleration,
+      );
+    }
+    throw StoredContent.damaged;
   }
 }

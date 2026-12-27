@@ -52,6 +52,7 @@
   "errorNotConnected": "The connection to the computer was lost.",
   "errorServerStartFailed": "Desktop Control could not start. Another copy may already be open.",
   "errorSecureStorageUnavailable": "The system's secure storage is not available. Unlock your keyring and retry.",
+  "errorStoredDataDamaged": "The saved data is damaged. Nothing was deleted. To start over, remove the Desktop Control data from the system's secure storage and pair again.",
   "errorUnexpected": "The operation could not be completed. Try again.",
   "hostStopped": "The server is stopped. No phone can connect.",
   "serverStatus": "Server",

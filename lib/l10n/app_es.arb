@@ -38,6 +38,7 @@
   "errorNotConnected": "Se perdió la conexión con el ordenador.",
   "errorServerStartFailed": "Desktop Control no pudo iniciarse. Puede que ya haya otra copia abierta.",
   "errorSecureStorageUnavailable": "El almacén seguro del sistema no está disponible. Desbloquea el llavero y reintenta.",
+  "errorStoredDataDamaged": "Los datos guardados están dañados. No se borró nada. Para empezar de cero, elimina los datos de Desktop Control del almacén seguro del sistema y vuelve a emparejar.",
   "errorUnexpected": "No se pudo completar la operación. Inténtalo de nuevo.",
   "hostStopped": "El servidor está detenido. Ningún teléfono puede conectarse.",
   "serverStatus": "Servidor",

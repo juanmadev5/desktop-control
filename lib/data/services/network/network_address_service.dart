@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import '../../../domain/models/control_exception.dart';
+
 abstract interface class NetworkAddressService {
   String get hostName;
 
@@ -14,12 +16,21 @@ class SystemNetworkAddressService implements NetworkAddressService {
 
   @override
   Future<List<String>> localAddresses() async {
-    final interfaces = await NetworkInterface.list(
-      type: InternetAddressType.IPv4,
-    );
+    final interfaces = await _listInterfaces();
     return [
       for (final interface in interfaces)
         for (final address in interface.addresses) address.address,
     ];
+  }
+
+  Future<List<NetworkInterface>> _listInterfaces() async {
+    try {
+      return await NetworkInterface.list(type: InternetAddressType.IPv4);
+    } on IOException {
+      throw const ControlException(
+        ControlErrorCode.networkUnavailable,
+        'The network interfaces could not be listed',
+      );
+    }
   }
 }

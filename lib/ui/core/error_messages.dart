@@ -19,6 +19,7 @@ extension ErrorMessages on AppLocalizations {
     ControlErrorCode.notConnected => errorNotConnected,
     ControlErrorCode.serverStartFailed => errorServerStartFailed,
     ControlErrorCode.secureStorageUnavailable => errorSecureStorageUnavailable,
+    ControlErrorCode.storedDataDamaged => errorStoredDataDamaged,
     ControlErrorCode.unexpected => errorUnexpected,
   };
 }

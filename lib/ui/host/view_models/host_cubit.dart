@@ -47,6 +47,8 @@ class HostCubit extends Cubit<HostState> {
       await _remoteAccess.start(identity, _requestHandler);
       _emitRunning(await _remoteAccess.readEndpoint());
     } on ControlException catch (exception) {
+      // It may be open already, and would keep the port from the next attempt.
+      await _remoteAccess.stop();
       emit(HostUnavailable(exception.code));
     }
   }

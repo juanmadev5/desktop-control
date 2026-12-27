@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../domain/models/host_identity.dart';
+import '../models/stored_content.dart';
 import '../services/certificate/certificate_service.dart';
 import '../services/secure_storage/secure_storage_service.dart';
 
@@ -35,11 +36,17 @@ class SecureHostIdentityRepository implements HostIdentityRepository {
   });
 
   HostIdentity _decode(String stored) {
-    final fields = jsonDecode(stored) as Map<String, Object?>;
-    return HostIdentity(
-      certificatePem: fields[_certificateKey]! as String,
-      privateKeyPem: fields[_privateKeyKey]! as String,
-      fingerprint: fields[_fingerprintKey]! as String,
-    );
+    if (StoredContent.decode(stored) case {
+      _certificateKey: final String certificatePem,
+      _privateKeyKey: final String privateKeyPem,
+      _fingerprintKey: final String fingerprint,
+    }) {
+      return HostIdentity(
+        certificatePem: certificatePem,
+        privateKeyPem: privateKeyPem,
+        fingerprint: fingerprint,
+      );
+    }
+    throw StoredContent.damaged;
   }
 }

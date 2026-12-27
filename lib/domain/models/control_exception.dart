@@ -15,6 +15,7 @@ enum ControlErrorCode {
   notConnected,
   serverStartFailed,
   secureStorageUnavailable,
+  storedDataDamaged,
   unexpected,
 }
 

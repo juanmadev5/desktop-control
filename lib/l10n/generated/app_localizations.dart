@@ -323,6 +323,12 @@ abstract class AppLocalizations {
   /// **'The system\'s secure storage is not available. Unlock your keyring and retry.'**
   String get errorSecureStorageUnavailable;
 
+  /// No description provided for @errorStoredDataDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved data is damaged. Nothing was deleted. To start over, remove the Desktop Control data from the system\'s secure storage and pair again.'**
+  String get errorStoredDataDamaged;
+
   /// No description provided for @errorUnexpected.
   ///
   /// In en, this message translates to:

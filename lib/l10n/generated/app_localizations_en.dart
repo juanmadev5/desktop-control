@@ -140,6 +140,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The system\'s secure storage is not available. Unlock your keyring and retry.';
 
   @override
+  String get errorStoredDataDamaged =>
+      'The saved data is damaged. Nothing was deleted. To start over, remove the Desktop Control data from the system\'s secure storage and pair again.';
+
+  @override
   String get errorUnexpected =>
       'The operation could not be completed. Try again.';
 
