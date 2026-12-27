@@ -14,7 +14,6 @@ class InMemoryPairingCodeRepository implements PairingCodeRepository {
   InMemoryPairingCodeRepository({DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  static const Duration validity = Duration(minutes: 2);
   static const int _codeByteLength = 16;
 
   final DateTime Function() _clock;
@@ -23,7 +22,7 @@ class InMemoryPairingCodeRepository implements PairingCodeRepository {
   @override
   PairingCode issue() => _activeCode = PairingCode(
     value: SecureRandom.token(_codeByteLength),
-    expiresAt: _clock().add(validity),
+    expiresAt: _clock().add(PairingCode.validity),
   );
 
   @override

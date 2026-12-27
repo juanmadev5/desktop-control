@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../data/repositories/pairing_code_repository.dart';
+import '../../../domain/models/pairing_offer.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/app_theme.dart';
 import 'qr_code_view.dart';
@@ -26,9 +26,7 @@ class PairingCard extends StatelessWidget {
           spacing: AppSpacing.medium,
           children: [
             Text(
-              localizations.pairingInstructions(
-                InMemoryPairingCodeRepository.validity.inMinutes,
-              ),
+              localizations.pairingInstructions(PairingCode.validity.inMinutes),
               textAlign: TextAlign.center,
             ),
             QrCodeView(content: pairingLink),

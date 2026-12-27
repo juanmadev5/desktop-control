@@ -9,6 +9,7 @@ import '../../../data/repositories/remote_access_repository.dart';
 import '../../../data/repositories/system_tray_repository.dart';
 import '../../../domain/models/control_exception.dart';
 import '../../../domain/models/paired_host.dart';
+import '../../../domain/models/pairing_offer.dart';
 import '../../../domain/models/remote_request_handler.dart';
 import '../../../domain/models/tray_menu.dart';
 import 'host_state.dart';
@@ -72,10 +73,7 @@ class HostCubit extends Cubit<HostState> {
     try {
       _pairingLink = await _remoteAccess.createPairingLink(code);
       _pairingExpiry?.cancel();
-      _pairingExpiry = Timer(
-        InMemoryPairingCodeRepository.validity,
-        closePairing,
-      );
+      _pairingExpiry = Timer(PairingCode.validity, closePairing);
       await _refreshEndpoint();
     } on ControlException catch (exception) {
       closePairing();

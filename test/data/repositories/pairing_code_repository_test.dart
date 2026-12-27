@@ -1,4 +1,5 @@
 import 'package:desktop_control/data/repositories/pairing_code_repository.dart';
+import 'package:desktop_control/domain/models/pairing_offer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -25,7 +26,7 @@ void main() {
     test('when it is redeemed after expiring then it is rejected', () {
       // Given
       final code = sut.issue().value;
-      now = now.add(InMemoryPairingCodeRepository.validity);
+      now = now.add(PairingCode.validity);
 
       // When
       final isAccepted = sut.redeem(code);
