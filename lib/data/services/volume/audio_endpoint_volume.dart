@@ -58,7 +58,7 @@ class AudioEndpointVolume {
   }
 
   void _check(int status) {
-    final result = HRESULT(status);
-    if (result.isError) throw WindowsException(result);
+    final outcome = HRESULT(status);
+    if (outcome.isError) throw WindowsException(outcome);
   }
 }

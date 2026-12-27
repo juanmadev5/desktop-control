@@ -69,8 +69,11 @@ class WindowsVolumeService implements VolumeService {
       } finally {
         enumerator.release();
       }
-    } on WindowsException {
-      throw _noOutputDevice;
+    } on WindowsException catch (exception) {
+      throw ControlException(
+        ControlErrorCode.volumeUnavailable,
+        'Windows could not control the volume: $exception',
+      );
     }
   }
 
@@ -108,6 +111,6 @@ class WindowsVolumeService implements VolumeService {
 
   static const ControlException _noOutputDevice = ControlException(
     ControlErrorCode.volumeUnavailable,
-    'Windows has no usable default output device',
+    'Windows has no default output device',
   );
 }
