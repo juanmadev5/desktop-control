@@ -16,11 +16,15 @@ class RemotePairingCubit extends Cubit<RemotePairingState> {
     emit(const RemotePairingInProgress());
     try {
       await _pairedHosts.pair(pairingLink);
-      emit(const RemotePairingCompleted());
+      _emitIfOpen(const RemotePairingCompleted());
     } on ControlException catch (exception) {
-      emit(RemotePairingFailed(exception.code));
+      _emitIfOpen(RemotePairingFailed(exception.code));
     }
   }
 
   void restart() => emit(const RemotePairingIdle());
+
+  void _emitIfOpen(RemotePairingState nextState) {
+    if (!isClosed) emit(nextState);
+  }
 }

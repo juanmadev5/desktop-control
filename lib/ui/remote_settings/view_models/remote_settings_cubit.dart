@@ -24,9 +24,15 @@ class RemoteSettingsCubit extends Cubit<RemoteSettingsState> {
     try {
       await _pairedHosts.forget();
       await _remoteDesktop.disconnect();
-      emit(const RemoteSettingsUnpaired());
+      _emitIfOpen(const RemoteSettingsUnpaired());
     } on ControlException catch (exception) {
-      emit(RemoteSettingsPaired(current.endpoint, failure: exception.code));
+      _emitIfOpen(
+        RemoteSettingsPaired(current.endpoint, failure: exception.code),
+      );
     }
+  }
+
+  void _emitIfOpen(RemoteSettingsState nextState) {
+    if (!isClosed) emit(nextState);
   }
 }
