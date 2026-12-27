@@ -7,7 +7,7 @@ Project-specific paths, decisions, and reference features built on top of `docs/
 - `lib/` — single Flutter application (`com.jmdev.app.desktop_control`). On Windows and Linux it is the **host** that receives commands; on Android it is the **remote** that sends them. `lib/main.dart` picks the role.
 - `lib/ui/host/` — computer screen; `lib/ui/remote_pairing/`, `lib/ui/remote_browser/`, `lib/ui/remote_control/`, `lib/ui/remote_keyboard/`, `lib/ui/remote_pointer/` and `lib/ui/remote_settings/` — phone screens. Each platform registers only its own routes and dependencies, so never mix them.
 - `lib/domain/use_cases/handle_remote_request.dart` — the only path from the network to the computer; authorization happens here.
-- `lib/data/services/volume/`, `lib/data/services/text_input/`, `lib/data/services/keyboard/`, `lib/data/services/browser_window/`, `lib/data/services/default_browser/`, `lib/data/services/system_tray/` and `lib/data/services/pointer/` — native access per operating system; `lib/data/services/x11/` holds the bindings they share.
+- `lib/data/services/volume/`, `lib/data/services/text_input/`, `lib/data/services/keyboard/`, `lib/data/services/browser_window/`, `lib/data/services/default_browser/`, `lib/data/services/system_tray/` and `lib/data/services/pointer/` — native access per operating system; `lib/data/services/x11/` and `lib/data/services/win32/` hold what they share on each one.
 - `linux/runner/resources/icons/` — application icon in every size; the 512×512 file is the original. `windows/runner/resources/app_icon.ico` and the Android mipmaps come from it, the latter split into background and foreground so that launchers can shape it.
 - `lib/data/models/control_api.dart` — paths, headers and field names shared by both ends.
 - `lib/di/` — GetIt modules; `lib/routing/` — go_router routes; `lib/l10n/` — ARB files.
@@ -16,10 +16,10 @@ Project-specific paths, decisions, and reference features built on top of `docs/
 ## Per-project decisions
 
 - **Does the Flutter app need multiple languages (enables `flutter_localizations` + `intl` + ARB files from day one)?** → Yes: English (template, `lib/l10n/app_en.arb`) and Spanish (`lib/l10n/app_es.arb`). Assumed from the developer's other projects.
-- **Platforms** → Android, Windows and Linux. The Windows code has never been compiled: check it there before relying on it. iOS is out of scope because it needs a Mac to build. Assumed.
+- **Platforms** → Android, Windows and Linux. iOS is out of scope because it needs a Mac to build. Assumed.
 - **Release signing** → Android release builds use the debug key, at the developer's request. A key of its own is needed before publishing.
 - **Titles** → The computer screen has no app bar, because the title bar of its window already shows the name.
-- **Git** → No repository initialized; the developer decides when to create it.
+- **Git** → Only the `main` branch: commits go straight to it.
 - **Commands** → Closed list in `RemoteCommand`. Never add one that runs arbitrary programs or shell input.
 - **Trust** → Pairing by single-use code (2 minutes), certificate pinned by SHA-256 fingerprint, one revocable token per device, only its hash stored on the computer.
 - **Browser** → Controlled with the shortcuts Chromium and Firefox share ([browser_shortcuts.dart](../../lib/data/models/browser_shortcuts.dart)), only after its window has received the keyboard, so that no other program gets them. Only going to a page launches it, when none is open: the default browser of the system, always with a web page ([browser_address.dart](../../lib/data/models/browser_address.dart)) and never with a file or another program.

@@ -103,7 +103,6 @@ flutter build windows        # Windows bundle (on Windows)
 
 ## Known limitations
 
-- The Windows version has not been compiled or tested yet.
 - On Wayland only the volume and opening pages work: the keyboard, the media keys, the mouse and the other browser controls do not.
 - Going to a page starts the default browser of the computer when none is open; searches then use Google instead of the search engine of the browser. The other browser controls need one already open: Chrome, Chromium, Edge, Brave, Opera, Vivaldi, Firefox, LibreWolf or Waterfox. With several, the one used last receives them.
 - On Windows, windows running as administrator ignore the keyboard and the mouse. Windows also reserves Ctrl+Alt+Del for the physical keyboard.
