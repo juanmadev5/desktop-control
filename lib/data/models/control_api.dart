@@ -4,8 +4,6 @@ abstract final class ControlApi {
   static const String pairingPath = '/v1/pairing';
   static const String controlPath = '/v1/control';
   static const String correlationIdHeader = 'X-Correlation-Id';
-  static const String bearerPrefix = 'Bearer ';
-  static const String credentialSeparator = '.';
 
   static const String codeKey = 'code';
   static const String deviceNameKey = 'deviceName';

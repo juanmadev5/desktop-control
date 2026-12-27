@@ -20,6 +20,7 @@ import '../data/services/keyboard/keyboard_service.dart';
 import '../data/services/keyboard/unsupported_keyboard_service.dart';
 import '../data/services/keyboard/windows_keyboard_service.dart';
 import '../data/services/keyboard/x11_keyboard_service.dart';
+import '../data/services/network/control_server_service.dart';
 import '../data/services/network/network_address_service.dart';
 import '../data/services/pointer/pointer_service.dart';
 import '../data/services/pointer/unsupported_pointer_service.dart';
@@ -58,6 +59,9 @@ void registerHostModule(GetIt locator) {
     ..registerLazySingleton<NetworkAddressService>(
       SystemNetworkAddressService.new,
     )
+    ..registerLazySingleton<ControlServerService>(
+      () => TlsControlServerService(locator()),
+    )
     ..registerLazySingleton<DesktopRepository>(
       () => LocalDesktopRepository(
         locator(),
@@ -78,7 +82,7 @@ void registerHostModule(GetIt locator) {
       InMemoryPairingCodeRepository.new,
     )
     ..registerLazySingleton<RemoteAccessRepository>(
-      () => LanRemoteAccessRepository(locator(), locator()),
+      () => LanRemoteAccessRepository(locator(), locator(), locator()),
     )
     ..registerLazySingleton<RemoteRequestHandler>(
       () => HandleRemoteRequest(locator(), locator(), locator()),

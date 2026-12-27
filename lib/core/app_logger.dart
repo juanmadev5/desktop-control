@@ -5,7 +5,12 @@ abstract interface class AppLogger {
   void debug(String event, [Map<String, Object?> fields]);
   void info(String event, [Map<String, Object?> fields]);
   void warning(String event, [Map<String, Object?> fields]);
-  void error(String event, {Object? error, StackTrace? stackTrace});
+  void error(
+    String event, {
+    Map<String, Object?> fields,
+    Object? error,
+    StackTrace? stackTrace,
+  });
 }
 
 class ConsoleAppLogger implements AppLogger {
@@ -34,10 +39,14 @@ class ConsoleAppLogger implements AppLogger {
       _logger.w({_eventKey: event, ...fields});
 
   @override
-  void error(String event, {Object? error, StackTrace? stackTrace}) =>
-      _logger.e(
-        {_eventKey: event, _errorKey: '$error'},
-        error: error,
-        stackTrace: stackTrace,
-      );
+  void error(
+    String event, {
+    Map<String, Object?> fields = const {},
+    Object? error,
+    StackTrace? stackTrace,
+  }) => _logger.e(
+    {_eventKey: event, ...fields, _errorKey: '$error'},
+    error: error,
+    stackTrace: stackTrace,
+  );
 }

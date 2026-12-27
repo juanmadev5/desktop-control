@@ -10,6 +10,7 @@ import 'package:desktop_control/data/repositories/remote_access_repository.dart'
 import 'package:desktop_control/data/repositories/remote_desktop_repository.dart';
 import 'package:desktop_control/data/services/certificate/certificate_service.dart';
 import 'package:desktop_control/data/services/network/control_client_service.dart';
+import 'package:desktop_control/data/services/network/control_server_service.dart';
 import 'package:desktop_control/data/services/network/network_address_service.dart';
 import 'package:desktop_control/domain/models/browser_action.dart';
 import 'package:desktop_control/domain/models/control_exception.dart';
@@ -105,7 +106,12 @@ class _SilentLogger implements AppLogger {
   @override
   void warning(String event, [Map<String, Object?> fields = const {}]) {}
   @override
-  void error(String event, {Object? error, StackTrace? stackTrace}) {}
+  void error(
+    String event, {
+    Map<String, Object?> fields = const {},
+    Object? error,
+    StackTrace? stackTrace,
+  }) {}
 }
 
 void main() {
@@ -120,10 +126,11 @@ void main() {
     desktop = _RecordingDesktop();
     pairedDevices = SecurePairedDeviceRepository(InMemorySecureStorage());
     pairingCodes = InMemoryPairingCodeRepository();
+    final logger = _SilentLogger();
     server = LanRemoteAccessRepository(
-      _SilentLogger(),
+      logger,
+      TlsControlServerService(logger, requestedPort: 0),
       _LoopbackAddresses(),
-      port: 0,
     );
     phone = LanRemoteDesktopRepository(client);
     await server.start(

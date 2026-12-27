@@ -8,6 +8,7 @@ import '../../../domain/models/control_exception.dart';
 import '../../../domain/models/device_credential.dart';
 import '../../../domain/models/paired_host.dart';
 import '../../../domain/models/pairing_offer.dart';
+import '../../models/bearer_credential.dart';
 import '../../models/control_api.dart';
 
 abstract interface class ControlClientService {
@@ -21,6 +22,8 @@ abstract interface class ControlClientService {
 class PinnedControlClientService implements ControlClientService {
   const PinnedControlClientService();
 
+  static const String _pairingScheme = 'https';
+  static const String _controlScheme = 'wss';
   static const Duration _connectTimeout = Duration(seconds: 4);
   static const Duration _responseTimeout = Duration(seconds: 10);
 
@@ -29,7 +32,7 @@ class PinnedControlClientService implements ControlClientService {
       _withClient(offer.endpoint, (client, address) async {
         final request = await client.postUrl(
           Uri(
-            scheme: 'https',
+            scheme: _pairingScheme,
             host: address,
             port: offer.endpoint.port,
             path: ControlApi.pairingPath,
@@ -56,18 +59,17 @@ class PinnedControlClientService implements ControlClientService {
   @override
   Future<WebSocket> connect(PairedHost host) =>
       _withClient(host.endpoint, (client, address) async {
-        final credential = host.credential;
         final socket = await WebSocket.connect(
           Uri(
-            scheme: 'wss',
+            scheme: _controlScheme,
             host: address,
             port: host.endpoint.port,
             path: ControlApi.controlPath,
           ).toString(),
           headers: {
-            HttpHeaders.authorizationHeader:
-                '${ControlApi.bearerPrefix}${credential.deviceId}'
-                '${ControlApi.credentialSeparator}${credential.token}',
+            HttpHeaders.authorizationHeader: BearerCredential.encode(
+              host.credential,
+            ),
           },
           customClient: client,
         );
