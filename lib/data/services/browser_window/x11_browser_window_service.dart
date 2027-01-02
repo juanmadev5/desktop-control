@@ -2,31 +2,10 @@ import '../../../domain/models/control_exception.dart';
 import '../x11/window_manager_client.dart';
 import 'browser_window_focus.dart';
 import 'browser_window_service.dart';
+import 'linux_browser_classes.dart';
 
 class X11BrowserWindowService implements BrowserWindowService {
   const X11BrowserWindowService();
-
-  /// Beginnings of the window class, which also covers the beta, ESR, Snap and
-  /// Flatpak editions.
-  static const List<String> _browserClassPrefixes = [
-    'google-chrome',
-    'com.google.chrome',
-    'chromium',
-    'org.chromium.',
-    'microsoft-edge',
-    'com.microsoft.edge',
-    'brave',
-    'com.brave.',
-    'opera',
-    'com.opera.',
-    'vivaldi',
-    'com.vivaldi.',
-    'firefox',
-    'org.mozilla.firefox',
-    'librewolf',
-    'io.gitlab.librewolf',
-    'waterfox',
-  ];
 
   /// Web applications in their own window have neither tabs nor address bar.
   static const String _webApplicationPrefix = 'crx_';
@@ -81,7 +60,9 @@ class X11BrowserWindowService implements BrowserWindowService {
     if (classNames.isEmpty) return false;
     final isWebApplication = classNames.first.startsWith(_webApplicationPrefix);
     if (isWebApplication && pageTitle == null) return false;
-    final isBrowser = _browserClassPrefixes.any(classNames.last.startsWith);
+    final isBrowser = LinuxBrowserClasses.prefixes.any(
+      classNames.last.startsWith,
+    );
     if (!isBrowser && !isWebApplication) return false;
     return pageTitle?.hasMatch(windowManager.readTitle(window)) ?? true;
   }

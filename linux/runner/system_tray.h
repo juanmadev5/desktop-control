@@ -4,6 +4,10 @@
 #include <flutter_linux/flutter_linux.h>
 #include <gtk/gtk.h>
 
+#include <memory>
+
+#include "app_indicator.h"
+
 // Icon in the system tray that keeps the server running while the window is
 // hidden. Where there is no tray, the window closes and minimizes as usual,
 // because it could not be brought back.
@@ -34,10 +38,12 @@ class SystemTray {
 
   void Update(FlValue* labels);
   bool IsAvailable() const;
+  void HandleAvailabilityChanged();
 
   GtkWindow* window_;
   FlMethodChannel* channel_;
   GtkStatusIcon* icon_;
+  std::unique_ptr<AppIndicator> indicator_;
   GtkWidget* menu_;
   GtkWidget* open_item_;
   GtkWidget* toggle_server_item_;

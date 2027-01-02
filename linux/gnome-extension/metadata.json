@@ -1,0 +1,7 @@
+{
+  "uuid": "desktop-control@jmdev.com",
+  "name": "Desktop Control",
+  "description": "Lets Desktop Control bring the browser to the front, which GNOME does not allow to programs on Wayland.",
+  "url": "https://github.com/juanmadev5/desktop-control",
+  "shell-version": ["50"]
+}

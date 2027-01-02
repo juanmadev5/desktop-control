@@ -260,7 +260,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorTextInputUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'The computer cannot receive text right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.'**
+  /// **'The computer cannot receive text right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.'**
   String get errorTextInputUnavailable;
 
   /// No description provided for @errorInvalidCommand.
@@ -446,7 +446,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorPointerUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'The computer\'s pointer cannot be controlled right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.'**
+  /// **'The computer\'s pointer cannot be controlled right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.'**
   String get errorPointerUnavailable;
 
   /// No description provided for @scrollWheel.
@@ -680,7 +680,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorKeyboardUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'The computer cannot receive that key right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.'**
+  /// **'The computer cannot receive that key right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.'**
   String get errorKeyboardUnavailable;
 
   /// No description provided for @revokeDeviceQuestion.
@@ -812,7 +812,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorBrowserUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'No open browser was found. Go to a page to open the computer\'s default browser. On Linux, the other browser controls need an X11 session.'**
+  /// **'No open browser was found. Go to a page to open the computer\'s default browser. On GNOME, the other browser controls need the Desktop Control extension.'**
   String get errorBrowserUnavailable;
 
   /// No description provided for @volumeDown.

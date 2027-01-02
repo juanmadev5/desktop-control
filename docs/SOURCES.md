@@ -32,6 +32,17 @@ Official documentation consulted for this project beyond the stack's own index.
 
 - QR code generation: https://pub.dev/packages/qr
 
+## dbus
+
+- Client, signals and test server: https://pub.dev/packages/dbus
+
+## Linux desktop
+
+- Remote desktop portal: https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.RemoteDesktop.html
+- Clipboard portal: https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Clipboard.html
+- Keyboard layouts and compose tables: https://xkbcommon.org/doc/current/
+- GNOME Shell extensions: https://gjs.guide/extensions/
+
 ## YouTube
 
 - Keyboard shortcuts of the player: https://support.google.com/youtube/answer/7631406

@@ -99,7 +99,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorTextInputUnavailable =>
-      'The computer cannot receive text right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.';
+      'The computer cannot receive text right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.';
 
   @override
   String get errorInvalidCommand =>
@@ -205,7 +205,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorPointerUnavailable =>
-      'The computer\'s pointer cannot be controlled right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.';
+      'The computer\'s pointer cannot be controlled right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.';
 
   @override
   String get scrollWheel => 'Mouse wheel';
@@ -330,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorKeyboardUnavailable =>
-      'The computer cannot receive that key right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.';
+      'The computer cannot receive that key right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.';
 
   @override
   String revokeDeviceQuestion(String name) {
@@ -403,7 +403,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorBrowserUnavailable =>
-      'No open browser was found. Go to a page to open the computer\'s default browser. On Linux, the other browser controls need an X11 session.';
+      'No open browser was found. Go to a page to open the computer\'s default browser. On GNOME, the other browser controls need the Desktop Control extension.';
 
   @override
   String get volumeDown => 'Volume down';

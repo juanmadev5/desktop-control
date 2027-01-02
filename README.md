@@ -29,14 +29,14 @@ Control a Windows or Linux computer from an Android phone over the local network
 
 - **App**: Flutter 3.50 (Dart 3.14), one codebase for the computer and the phone
 - **State, navigation, injection**: flutter_bloc, go_router, GetIt
-- **Native access**: `dart:ffi` (X11/XTEST and GIO on Linux, `SendInput`, Core Audio and the shell on Windows), `pactl` on Linux, and the system tray in the C++ code of each runner
+- **Native access**: `dart:ffi` (X11/XTEST, libxkbcommon and GIO on Linux, `SendInput`, Core Audio and the shell on Windows), the remote desktop portal and a GNOME Shell extension on Wayland, `wpctl` or `pactl` on Linux, and the system tray in the C++ code of each runner
 - **Connection**: WebSocket over TLS with a pinned self-signed certificate
 
 ## Prerequisites
 
 - Flutter 3.50.4 or newer
 - **Android**: Android SDK, phone with Android 7 or newer
-- **Linux**: `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev pulseaudio-utils`, plus a running keyring (GNOME Keyring or KWallet) and an X11 session to use the keyboard, the media keys and the mouse
+- **Linux**: `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev`, plus a running keyring (GNOME Keyring or KWallet), PipeWire with WirePlumber or `pulseaudio-utils` for the volume, and an X11 session or GNOME 50 on Wayland (Ubuntu 26.04)
 - **Windows**: Visual Studio with *Desktop development with C++* and the *C++ ATL* component
 
 ## Getting started
@@ -77,6 +77,7 @@ For Linux, or to use your own signing key. Release builds do not depend on the d
    flutter build linux --release      # build/linux/x64/release/bundle/
    flutter build windows --release    # build/windows/x64/runner/Release/ (on Windows)
    ```
+   On Linux, run `./install.sh` from that folder. It adds the application to the menu and, on GNOME, installs the extension that the browser controls need: log out and back in to start it. `./install.sh --uninstall` removes both.
 2. On the phone, with USB debugging enabled:
    ```bash
    flutter build apk --release --split-per-abi --target-platform android-arm64 --split-debug-info=build/symbols
@@ -112,7 +113,9 @@ flutter build windows        # Windows bundle (on Windows)
 
 ## Known limitations
 
-- On Wayland only the volume and opening pages work: the keyboard, the media keys, the mouse and the other browser controls do not.
+- On Wayland only GNOME 50 is supported. The first time a phone uses the keyboard or the mouse, the computer asks for permission: turn on **Allow Remote Interaction** and choose **Share**. It is remembered if the application was installed with `install.sh`, and GNOME shows an orange icon while it is in use.
+- On Wayland, a text with characters that the active keyboard layout lacks, such as `ñ` on the American one or an emoji, is pasted with Ctrl+V. That replaces the clipboard, and does not work in terminals. Caps Lock also changes the text that is typed.
+- On Wayland, without the GNOME extension only opening pages works among the browser controls.
 - Going to a page starts the default browser of the computer when none is open; searches then use Google instead of the search engine of the browser. The other browser controls need one already open: Chrome, Chromium, Edge, Brave, Opera, Vivaldi, Firefox, LibreWolf or Waterfox. With several, the one used last receives them.
 - On Windows, windows running as administrator ignore the keyboard and the mouse. Windows also reserves Ctrl+Alt+Del for the physical keyboard.
 - The YouTube and Netflix controls need the video in the visible tab of a browser window, and do nothing while the cursor is in a text box of the page.

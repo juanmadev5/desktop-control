@@ -99,7 +99,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorTextInputUnavailable =>
-      'Ahora el ordenador no puede recibir texto. En Linux hace falta una sesión X11; en Windows, la ventana activa no debe ejecutarse como administrador.';
+      'Ahora el ordenador no puede recibir texto. En Linux, acepta la petición de escritorio remoto en su pantalla y reintenta; en Windows, la ventana activa no debe ejecutarse como administrador.';
 
   @override
   String get errorInvalidCommand =>
@@ -207,7 +207,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorPointerUnavailable =>
-      'Ahora no se puede controlar el cursor del ordenador. En Linux hace falta una sesión X11; en Windows, la ventana activa no debe ejecutarse como administrador.';
+      'Ahora no se puede controlar el cursor del ordenador. En Linux, acepta la petición de escritorio remoto en su pantalla y reintenta; en Windows, la ventana activa no debe ejecutarse como administrador.';
 
   @override
   String get scrollWheel => 'Rueda del mouse';
@@ -332,7 +332,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorKeyboardUnavailable =>
-      'Ahora el ordenador no puede recibir esa tecla. En Linux hace falta una sesión X11; en Windows, la ventana activa no debe ejecutarse como administrador.';
+      'Ahora el ordenador no puede recibir esa tecla. En Linux, acepta la petición de escritorio remoto en su pantalla y reintenta; en Windows, la ventana activa no debe ejecutarse como administrador.';
 
   @override
   String revokeDeviceQuestion(String name) {
@@ -405,7 +405,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorBrowserUnavailable =>
-      'No se encontró ningún navegador abierto. Ve a una página para abrir el navegador predeterminado del ordenador. En Linux, los demás controles del navegador necesitan una sesión X11.';
+      'No se encontró ningún navegador abierto. Ve a una página para abrir el navegador predeterminado del ordenador. En GNOME, los demás controles del navegador necesitan la extensión de Desktop Control.';
 
   @override
   String get volumeDown => 'Bajar volumen';

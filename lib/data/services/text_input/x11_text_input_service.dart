@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:ffi/ffi.dart';
 
 import '../../../domain/models/control_exception.dart';
+import '../linux/keysym.dart';
 import '../x11/x11_bindings.dart';
 import '../x11/x11_connection.dart';
 import 'text_input_service.dart';
@@ -43,10 +44,6 @@ class _X11TypingSession {
   static const int _tab = 0x09;
   static const int _lastLatin1Rune = 0xFF;
   static const int _noSymbol = 0;
-  static const int _returnKeysym = 0xFF0D;
-  static const int _tabKeysym = 0xFF09;
-  static const int _shiftKeysym = 0xFFE1;
-  static const int _altGrKeysym = 0xFE03;
   static const int _unicodeKeysymFlag = 0x01000000;
   static const int _coreKeyboard = 0x0100;
   static const int _shiftMask = 0x01;
@@ -166,8 +163,8 @@ class _X11TypingSession {
   /// Drops the strokes that need a modifier the layout has no key for.
   void _keepReachableStrokes() {
     const keysymByModifier = {
-      _shiftMask: _shiftKeysym,
-      _altGrMask: _altGrKeysym,
+      _shiftMask: Keysym.shift,
+      _altGrMask: Keysym.altGr,
     };
     var unreachableModifiers = 0;
     keysymByModifier.forEach((modifier, keysym) {
@@ -297,8 +294,8 @@ class _X11TypingSession {
   );
 
   int _keysymOf(int rune) {
-    if (rune == _lineFeed) return _returnKeysym;
-    if (rune == _tab) return _tabKeysym;
+    if (rune == _lineFeed) return Keysym.enter;
+    if (rune == _tab) return Keysym.tab;
     if (rune <= _lastLatin1Rune) return rune;
     return _unicodeKeysymFlag | rune;
   }

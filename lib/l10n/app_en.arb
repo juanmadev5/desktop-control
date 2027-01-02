@@ -41,7 +41,7 @@
   "sendText": "Type",
   "forgetHost": "Unpair this computer",
   "errorVolumeUnavailable": "The computer's volume cannot be controlled right now.",
-  "errorTextInputUnavailable": "The computer cannot receive text right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.",
+  "errorTextInputUnavailable": "The computer cannot receive text right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.",
   "errorInvalidCommand": "The text is empty, too long or contains characters that cannot be typed.",
   "errorUnauthorized": "This phone no longer has access. Pair it again.",
   "errorPairingRejected": "The code expired or was already used. Generate another one on the computer.",
@@ -72,7 +72,7 @@
   "leftClick": "Left click",
   "middleClick": "Middle click",
   "rightClick": "Right click",
-  "errorPointerUnavailable": "The computer's pointer cannot be controlled right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.",
+  "errorPointerUnavailable": "The computer's pointer cannot be controlled right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.",
   "scrollWheel": "Mouse wheel",
   "percentage": "{percentage}%",
   "@percentage": {
@@ -125,7 +125,7 @@
   "keyArrowLeft": "Left arrow",
   "keyArrowRight": "Right arrow",
   "keyPrintScreen": "PrtSc",
-  "errorKeyboardUnavailable": "The computer cannot receive that key right now. On Linux an X11 session is required; on Windows, the active window must not be running as administrator.",
+  "errorKeyboardUnavailable": "The computer cannot receive that key right now. On Linux, accept the remote desktop request on its screen and retry; on Windows, the active window must not be running as administrator.",
   "revokeDeviceQuestion": "Remove access for {name}?",
   "@revokeDeviceQuestion": {
     "placeholders": {
@@ -161,7 +161,7 @@
   "resetZoom": "100%",
   "zoomIn": "Larger",
   "fullScreen": "Full",
-  "errorBrowserUnavailable": "No open browser was found. Go to a page to open the computer's default browser. On Linux, the other browser controls need an X11 session.",
+  "errorBrowserUnavailable": "No open browser was found. Go to a page to open the computer's default browser. On GNOME, the other browser controls need the Desktop Control extension.",
   "volumeDown": "Volume down",
   "volumeUp": "Volume up",
   "anyPlayer": "General",

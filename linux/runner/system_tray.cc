@@ -1,5 +1,7 @@
 #include "system_tray.h"
 
+#include <gdk/gdkwayland.h>
+
 #include <cstring>
 #include <initializer_list>
 
@@ -25,7 +27,8 @@ gboolean DestroyWindow(gpointer window) {
 }  // namespace
 
 // GTK deprecated GtkStatusIcon in favor of a library that not every desktop
-// installs. It is still what every X11 tray understands.
+// installs. It is still what every X11 tray understands, but it does nothing on
+// Wayland, where that library is used instead.
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 
 SystemTray::SystemTray(GtkWindow* window, FlBinaryMessenger* messenger)
@@ -48,6 +51,14 @@ SystemTray::SystemTray(GtkWindow* window, FlBinaryMessenger* messenger)
     gtk_menu_shell_append(GTK_MENU_SHELL(menu_), item);
   }
   gtk_widget_show_all(menu_);
+  if (GDK_IS_WAYLAND_DISPLAY(gdk_display_get_default())) {
+    indicator_.reset(AppIndicator::Create(
+        menu_,
+        [](gpointer self) {
+          static_cast<SystemTray*>(self)->HandleAvailabilityChanged();
+        },
+        this));
+  }
 
   g_signal_connect_swapped(
       icon_, "activate",
@@ -71,6 +82,7 @@ SystemTray::~SystemTray() {
   g_signal_handlers_disconnect_by_data(icon_, this);
   fl_method_channel_set_method_call_handler(channel_, nullptr, nullptr,
                                             nullptr);
+  indicator_.reset();
   g_object_unref(icon_);
   gtk_widget_destroy(menu_);
   g_object_unref(menu_);
@@ -102,9 +114,15 @@ void SystemTray::Update(FlValue* labels) {
                           LookUpLabel(labels, "quit"));
   gtk_status_icon_set_tooltip_text(icon_, LookUpLabel(labels, "tooltip"));
   gtk_status_icon_set_visible(icon_, TRUE);
+  if (indicator_ != nullptr) {
+    indicator_->Show(LookUpLabel(labels, "tooltip"));
+  }
 }
 
 bool SystemTray::IsAvailable() const {
+  if (indicator_ != nullptr) {
+    return indicator_->IsConnected();
+  }
   return gtk_status_icon_is_embedded(icon_);
 }
 
@@ -130,13 +148,15 @@ gboolean SystemTray::HandleWindowState(GtkWidget* window,
 }
 
 // Without the icon there would be no way back to a hidden window.
+void SystemTray::HandleAvailabilityChanged() {
+  if (!IsAvailable() && !gtk_widget_get_visible(GTK_WIDGET(window_))) {
+    ShowWindow();
+  }
+}
+
 void SystemTray::HandleEmbeddedChanged(GObject* icon, GParamSpec* property,
                                        gpointer user_data) {
-  auto* self = static_cast<SystemTray*>(user_data);
-  if (!self->IsAvailable() &&
-      !gtk_widget_get_visible(GTK_WIDGET(self->window_))) {
-    self->ShowWindow();
-  }
+  static_cast<SystemTray*>(user_data)->HandleAvailabilityChanged();
 }
 
 void SystemTray::HandlePopupMenu(GtkStatusIcon* icon, guint button, guint time,
